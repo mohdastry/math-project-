@@ -1,0 +1,117 @@
+<html>
+        <head><title>Downloaded HTML</title></head>
+        <body>
+            <pre style="white-space: pre-wrap; word-wrap: break-word;"><!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculus in Agriculture: Oil Palm Fruit Bunch Growth Rate</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen p-4 md:p-8">
+
+    <div class="max-w-5xl mx-auto bg-white rounded-2xl shadow-xl overflow-hidden border border-slate-100">
+        
+        <header class="bg-gradient-to-r from-emerald-600 to-teal-700 text-white p-6 md:p-8">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                <div>
+                    <span class="bg-emerald-500/30 text-emerald-100 text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full">
+                        Agro Product Technology (SFP) • Bioscience Mathematics
+                    </span>
+                    <h1 class="text-2xl md:text-4xl font-extrabold mt-2">
+                        Modeling Oil Palm Fresh Fruit Bunch (FFB) Growth
+                    </h1>
+                    <p class="text-emerald-100 mt-1 text-sm md:text-base">
+                        Visualizing the application of derivatives $f'(x)$ to optimize harvest timing in Malaysia.
+                    </p>
+                </div>
+                <div class="bg-white/10 backdrop-blur-md px-4 py-3 rounded-xl border border-white/20 text-xs md:text-sm">
+                    <strong>Reference Model:</strong> MPOB (Malaysian Palm Oil Board) Sigmoidal Fruit Development Curve.
+                </div>
+            </div>
+        </header>
+
+        <div class="p-6 md:p-8 space-y-8">
+            
+            <section class="grid grid-cols-1 md:grid-cols-3 gap-6 bg-slate-50 p-5 rounded-xl border border-slate-200">
+                <div class="md:col-span-2 space-y-3">
+                    <h2 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+                        🌱 The Bioscience Problem
+                    </h2>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        In oil palm agronomy, tracking the biomass accumulation of a Fresh Fruit Bunch (FFB) is crucial. 
+                        Fruit development follows a non-linear sigmoidal (S-shaped) path over roughly 20 weeks post-anthesis (pollination). 
+                        Knowing the exact weight is helpful, but knowing the <strong>rate of weight gain over time—the derivative $f'(x)$</strong>—tells agro-technologists precisely when the fruit is accumulating oil at its peak speed ($f''(x) = 0$). This helps process engineering plants schedule milling queues for maximum oil extraction efficiency.
+                    </p>
+                </div>
+                <div class="bg-white p-4 rounded-lg border border-slate-200 shadow-xs flex flex-col justify-center">
+                    <h3 class="text-xs font-bold text-slate-400 uppercase tracking-wide">Mathematical Models</h3>
+                    <div class="mt-2 space-y-3">
+                        <div>
+                            <span class="text-xs text-slate-500 block">Biomass Function $f(x)$:</span>
+                            <code class="text-xs font-mono font-bold text-emerald-700 bg-emerald-50 px-1 py-0.5 rounded block mt-0.5">
+                                f(x) = 25 / (1 + e^(-0.4 * (x - 10)))
+                            </code>
+                        </div>
+                        <div>
+                            <span class="text-xs text-slate-500 block">Growth Rate Derivative $f'(x)$:</span>
+                            <code class="text-xs font-mono font-bold text-teal-700 bg-teal-50 px-1 py-0.5 rounded block mt-0.5">
+                                f'(x) = 10 * e^(-0.4 * (x - 10)) / (1 + e^(-0.4 * (x - 10)))^2
+                            </code>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="space-y-2">
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
+                    <div>
+                        <h2 class="text-xl font-bold text-slate-900">Interactive Growth Curve</h2>
+                        <p class="text-xs text-slate-500">
+                            💡 <strong>Interactive Feature:</strong> Click anywhere directly on the chart lines to calculate the derivative at that exact week!
+                        </p>
+                    </div>
+                    <div class="flex gap-2">
+                        <span class="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-600 bg-emerald-50 px-2.5 py-1 rounded-md border border-emerald-200">
+                            <span class="w-2 h-2 rounded-full bg-emerald-500"></span> FFB Weight $f(x)$
+                        </span>
+                        <span class="inline-flex items-center gap-1.5 text-xs font-medium text-teal-600 bg-teal-50 px-2.5 py-1 rounded-md border border-teal-200">
+                            <span class="w-2 h-2 rounded-full bg-teal-500"></span> Growth Rate $f'(x)$
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="relative bg-slate-900 p-4 rounded-xl border border-slate-800 shadow-inner h-[350px] md:h-[450px]">
+                    <canvas id="growthChart"></canvas>
+                </div>
+            </section>
+
+            <section id="analysis-panel" class="bg-gradient-to-br from-slate-800 to-slate-900 text-white p-6 rounded-xl transition-all duration-300 shadow-md border-l-4 border-amber-500">
+                <div id="welcome-message" class="text-center py-4">
+                    <span class="text-2xl">👆</span>
+                    <p class="text-amber-400 font-semibold mt-1">Click a point on the graph lines above to run the derivative analysis.</p>
+                    <p class="text-xs text-slate-400 mt-0.5">Calculates real-time crop processing metrics for that specific week of growth.</p>
+                </div>
+
+                <div id="analysis-result" class="hidden space-y-4">
+                    <div class="flex flex-wrap justify-between items-center border-b border-slate-700 pb-3 gap-2">
+                        <div>
+                            <span class="text-xs font-bold tracking-widest text-amber-400 uppercase">Calculus Analysis Output</span>
+                            <h3 id="result-week" class="text-xl font-extrabold text-white">Week X Post-Anthesis</h3>
+                        </div>
+                        <div class="text-right">
+                            <span class="text-xs text-slate-400 block">Instantaneous Growth Rate $f'(x)$</span>
+                            <span id="result-derivative" class="text-2xl font-black text-teal-400">0.00 kg/week</span>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols</pre>
+        </body>
+    </html>
